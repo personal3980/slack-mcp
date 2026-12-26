@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.slack-mcp/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.DS_Store
