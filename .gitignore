@@ -11,4 +11,4 @@ __pycache__/
 .coverage
 .DS_Store
 .idea/
-./project/
+./project/*
