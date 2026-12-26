@@ -12,7 +12,15 @@ Post a **new top-level message** in `#important` from the account in `SLACK_USER
 
 > Create a Python program called odd_even.py that checks if a number is odd or even.
 
-Look in [project/](project/) and check the Slack thread for the result. The app checks every five seconds. It skips old messages on startup, bot messages and other users. [Check local status](http://127.0.0.1:8000/health).
+Each new project gets its own folder under [project/](project/). The Slack thread shows the saved paths. For example, two requests can create `project/odd_even/main.py` and `project/calculator/main.py`. Related files stay together, and repeated names get a suffix such as `odd_even_2`.
+
+To change an existing project, post a new top-level message using its folder name.
+
+> edit odd_even: Add a README with example inputs and outputs.
+
+Older files directly inside `project/` stay where they are. You can still ask for changes with a message like `update prime_numbers.py to accept a maximum value`.
+
+The app checks every five seconds and processes messages in order. It skips old messages on startup, bot messages and other users. [Check local status](http://127.0.0.1:8000/health).
 
 ## Reuse Slack in another Python page
 
@@ -29,7 +37,7 @@ Other local MCP clients can connect to `http://127.0.0.1:8000/mcp` using Streama
 
 ## Configuration
 
-- [main.py](main.py) sends the instruction and supported project files to Luna. Keep secrets out of `project/`. It can create and update files directly in that folder. It checks Python syntax without running generated code.
+- [main.py](main.py) sends the instruction to Luna. For edits it includes supported files from the selected folder. Keep secrets out of `project/`. The app checks Python syntax without running generated code.
 - Supported extensions are `.py`, `.md`, `.txt`, `.json`, `.html`, `.css`, `.js` and `.ts`. Existing files over 50,000 bytes and links are skipped.
 - Store credentials in the ignored `.env`. Restart after changing them. For a fresh checkout, copy [.env.example](.env.example) to `.env`, fill in the settings and use Python 3.13.
 
